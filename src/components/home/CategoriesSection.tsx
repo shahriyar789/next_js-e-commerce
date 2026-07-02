@@ -20,7 +20,7 @@ const catImages = [
   "https://images.unsplash.com/photo-1607860108855-64acf2078ed9?w=400&q=80",
   "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=400&q=80",
   "https://images.unsplash.com/photo-1518306727298-4c17e1bf6942?w=400&q=80",
-  "https://images.unsplash.com/photo-1581147036324-c1c89c2c8e93?w=400&q=80",
+  "https://images.unsplash.com/photo-1572981779307-38b8cabb2407?w=400&q=80", // Tools - fixed
   "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=400&q=80",
   "https://images.unsplash.com/photo-1617814076367-b759c7d7e738?w=400&q=80",
   "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?w=400&q=80",
@@ -49,12 +49,16 @@ export function CategoriesSection() {
                 href={`/shop?category=${cat.slug}`}
                 className="group relative flex flex-col items-center justify-end overflow-hidden rounded-xl aspect-square border border-border-subtle"
               >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={catImages[i]}
-                  alt={cat.name}
-                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                />
+               
+               <img
+  src={catImages[i]}
+  alt={cat.name}
+  onError={(e) => {
+    (e.target as HTMLImageElement).src =
+      "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=400&q=80";
+  }}
+  className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+/>
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
                 <div className="relative z-10 p-3 text-center w-full">
                   <Icon size={18} className="text-accent-red mx-auto mb-1" />

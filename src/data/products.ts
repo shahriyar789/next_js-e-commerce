@@ -232,8 +232,8 @@ export const products: Product[] = [
     price: 11900,
     rating: 4.7,
     reviewCount: 65,
-    image: img("photo-1581147036324-c1c89c2c8e93"),
-    gallery: [img("photo-1581147036324-c1c89c2c8e93"), img("photo-1530124566582-a618bc2615dc")],
+   image: img("photo-1572981779307-38b8cabb2407"),
+gallery: [img("photo-1572981779307-38b8cabb2407"), img("photo-1530124566582-a618bc2615dc")],
     description:
       "Precision-calibrated torque wrench set for accurate fastening on engine and suspension components.",
     specs: [

@@ -16,6 +16,7 @@ const navLinks = [
 ];
 
 export function Header() {
+  const [mounted, setMounted] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -38,6 +39,15 @@ export function Header() {
       setQuery("");
     }
   };
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {              // 👈 YE PURA BLOCK ADD KARO
+    setMounted(true);
+  }, []);
 
   return (
     <>
@@ -90,8 +100,8 @@ export function Header() {
               className="relative h-9 w-9 rounded-full flex items-center justify-center hover:bg-charcoal-light transition text-muted hover:text-foreground"
               aria-label="Wishlist"
             >
-              <Heart size={18} />
-              {wishlistIds.length > 0 && (
+               <Heart size={18} />
+              {mounted && wishlistIds.length > 0 && (    // 👈 "mounted &&" add karo
                 <span className="absolute -top-0.5 -right-0.5 h-4 min-w-4 bg-accent-red text-white text-[10px] font-bold rounded-full flex items-center justify-center px-0.5">
                   {wishlistIds.length}
                 </span>
@@ -103,8 +113,8 @@ export function Header() {
               className="relative h-9 w-9 rounded-full flex items-center justify-center hover:bg-charcoal-light transition text-muted hover:text-foreground"
               aria-label="Cart"
             >
-              <ShoppingCart size={18} />
-              {totalItems() > 0 && (
+               <ShoppingCart size={18} />
+              {mounted && totalItems() > 0 && (          // 👈 "mounted &&" add karo
                 <motion.span
                   initial={{ scale: 0 }}
                   animate={{ scale: 1 }}
