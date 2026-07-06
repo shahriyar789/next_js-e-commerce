@@ -4,7 +4,7 @@ import { useSearchParams, useRouter } from "next/navigation";
 import { useState, useMemo } from "react";
 import { motion } from "framer-motion";
 import { SlidersHorizontal, X } from "lucide-react";
-import { products, categories, brands } from "@/data/products";
+import { products, categories } from "@/data/products";
 import { ProductCard } from "@/components/ProductCard";
 
 const sortOptions = [
@@ -20,7 +20,6 @@ export function ShopClient() {
   const router = useRouter();
 
   const [sort, setSort] = useState("featured");
-  const [selectedBrands, setSelectedBrands] = useState<string[]>([]);
   const [maxPrice, setMaxPrice] = useState(50000);
   const [showFilters, setShowFilters] = useState(false);
 
@@ -42,7 +41,6 @@ export function ShopClient() {
           p.brand.toLowerCase().includes(searchQuery.toLowerCase()) ||
           p.category.toLowerCase().includes(searchQuery.toLowerCase())
       );
-    if (selectedBrands.length > 0) list = list.filter((p) => selectedBrands.includes(p.brand));
     list = list.filter((p) => p.price <= maxPrice);
 
     switch (sort) {
@@ -52,16 +50,15 @@ export function ShopClient() {
       case "reviews": return list.sort((a, b) => b.reviewCount - a.reviewCount);
       default: return list;
     }
-  }, [activeCategory, activeFilter, searchQuery, selectedBrands, maxPrice, sort]);
+  }, [activeCategory, activeFilter, searchQuery, maxPrice, sort]);
 
   function clearFilters() {
-    setSelectedBrands([]);
     setMaxPrice(50000);
     setSort("featured");
     router.push("/shop");
   }
 
-  const hasFilters = activeCategory || activeFilter || searchQuery || selectedBrands.length > 0;
+  const hasFilters = activeCategory || activeFilter || searchQuery;
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10">
@@ -118,28 +115,6 @@ export function ShopClient() {
                 <span>$0</span>
                 <span className="text-foreground font-semibold">${(maxPrice / 100).toFixed(0)}</span>
                 <span>$500</span>
-              </div>
-            </div>
-
-            {/* Brands */}
-            <div>
-              <h3 className="text-xs uppercase tracking-widest text-muted font-bold mb-3">Brand</h3>
-              <div className="space-y-1.5">
-                {brands.map((b) => (
-                  <label key={b} className="flex items-center gap-2.5 cursor-pointer group">
-                    <input
-                      type="checkbox"
-                      checked={selectedBrands.includes(b)}
-                      onChange={() =>
-                        setSelectedBrands((prev) =>
-                          prev.includes(b) ? prev.filter((x) => x !== b) : [...prev, b]
-                        )
-                      }
-                      className="accent-accent-red"
-                    />
-                    <span className="text-sm text-muted group-hover:text-foreground transition">{b}</span>
-                  </label>
-                ))}
               </div>
             </div>
 

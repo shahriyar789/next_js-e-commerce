@@ -53,7 +53,7 @@ export function Header() {
     <>
       {/* Top bar */}
       <div className="bg-accent-red text-white text-xs py-2 text-center font-medium tracking-wide hidden md:block">
-        🚗 Free Shipping on orders above $99 &nbsp;|&nbsp; Use code <strong>AUTOHUB10</strong> for 10% off
+        🚗 Free Shipping on orders above 3999 &nbsp;|&nbsp; Use code <strong>AUTOHUB10</strong> for 10% off
       </div>
 
       <header
@@ -68,7 +68,7 @@ export function Header() {
           <Link href="/" className="flex items-center gap-2 shrink-0">
             <Zap className="text-accent-red" size={22} fill="currentColor" />
             <span className="font-black text-xl tracking-tight">
-              AUTO<span className="text-accent-red">HUB</span>
+             MR<span className="text-accent-red">GOLD</span>
             </span>
           </Link>
 
