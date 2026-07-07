@@ -52,7 +52,7 @@ export function Header() {
   return (
     <>
       {/* Top bar */}
-      <div className="bg-accent-red text-white text-xs py-2 text-center font-medium tracking-wide hidden md:block">
+      <div className="bg-accent-red text-white text-xs py-2 text-center font-bold tracking-wide hidden md:block">
         🚗 Free Shipping on orders above 3999 &nbsp;|&nbsp; Use code <strong>AUTOHUB10</strong> for 10% off
       </div>
 
